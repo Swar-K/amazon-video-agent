@@ -1,6 +1,6 @@
-"""LLM wrapper. Provider is chosen in config.yaml (llm.provider): "groq" (default) or "anthropic".
+"""LLM wrapper with Groq model rotation and free text/vision provider failover.
 
-Keys come from environment variables:  GROQ_API_KEY  /  ANTHROPIC_API_KEY
+Configure provider order and model IDs in config.yaml; API keys are read from environment variables.
 List the Groq models your key can use:   python -m adagent.llm
 """
 from __future__ import annotations
