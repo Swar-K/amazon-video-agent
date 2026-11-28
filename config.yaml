@@ -119,12 +119,11 @@ llm:
     - openai/gpt-oss-20b
     - qwen/qwen3.8-27b
   groq_max_tokens: 4000
-  vision_providers: [groq, gemini, mistral, openrouter]  # ordered failover; each provider is tried when the previous one errors or is rate/quota limited
+  vision_providers: [groq, gemini, openrouter]  # ordered failover; each provider is tried when the previous one errors or is rate/quota limited
   vision_provider_models:
     groq: qwen/qwen3.8-27b
     gemini: gemini-3.8-flash
-    mistral: mistral-small-2506
-    openrouter: google/gemini-3.8-flash
+    openrouter: openrouter/free # only use OpenRouter free-routed vision-capable models
   text_providers: [gemini, openrouter, sambanova, cloudflare, nvidia, zai] # only free API tiers; missing keys are skipped
   text_provider_models:
     gemini: gemini-3.8-flash
