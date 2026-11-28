@@ -125,6 +125,14 @@ llm:
     gemini: gemini-3.8-flash
     mistral: mistral-small-2506
     openrouter: google/gemini-3.8-flash
+  text_providers: [gemini, openrouter, sambanova, cloudflare, nvidia, zai] # only free API tiers; missing keys are skipped
+  text_provider_models:
+    gemini: gemini-3.8-flash
+    openrouter: openrouter/free # routes to an available $0 model; 50 free requests/day without buying credits
+    sambanova: gpt-oss-120b # free tier is quota-limited (20 requests/day per model)
+    cloudflare: "@cf/meta/llama-3.1-8b-instruct" # 10,000 free Neurons/day; requires account ID + API token
+    nvidia: meta/llama-3.3-70b-instruct # free developer endpoint; per-model limits vary
+    zai: glm-4.7-flash # free model; limits shown in Z.AI console
   vision_check: true      # false = skip the AI photo check (saves Groq tokens; you then check prices/shop UI yourself)
   vision_max_side: 640    # photos are shrunk to this size for the AI check (cheaper; the product is still clearly visible)                            # keeps requests inside free-tier per-minute limits
   # For Anthropic instead: provider: anthropic, model: claude-sonnet-5-5, vision_model: claude-sonnet-5-5
