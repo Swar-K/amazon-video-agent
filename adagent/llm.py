@@ -235,6 +235,65 @@ def _ask_anthropic(model, system, user, images, max_tokens, temperature) -> str:
 
 
 
+# -------------------------- Free text-provider fallbacks --------------------------
+_TEXT_PROVIDER_DEFAULTS = {
+    "openrouter": ("OPENROUTER_API_KEY", "https://openrouter.ai/api/v1/chat/completions", "openrouter/free"),
+    "sambanova": ("SAMBANOVA_API_KEY", "https://api.sambanova.ai/v1/chat/completions", "gpt-oss-120b"),
+    "cloudflare": ("CLOUDFLARE_API_TOKEN", "", "@cf/meta/llama-3.3-70b-instruct-fp8-fast"),
+    "nvidia": ("NVIDIA_API_KEY", "https://integrate.api.nvidia.com/v1/chat/completions", "meta/llama-3.3-70b-instruct"),
+    "zai": ("ZAI_API_KEY", "https://api.z.ai/api/paas/v4/chat/completions", "glm-4.7-flash"),
+}
+
+
+def _ask_gemini_text(model: str, system: str, user: str, max_tokens: int, temperature: float) -> str:
+    key = os.environ.get("GEMINI_API_KEY")
+    if not key:
+        raise RuntimeError("GEMINI_API_KEY is not set; skipping Gemini text.")
+    body = {"contents": [{"role": "user", "parts": [{"text": system + "\n\n" + user}]}],
+            "generationConfig": {"temperature": temperature, "maxOutputTokens": max_tokens}}
+    endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    r = requests.post(endpoint, headers={"x-goog-api-key": key, "Content-Type": "application/json"}, json=body, timeout=180)
+    if r.status_code != 200:
+        raise RuntimeError(f"Gemini text request failed (HTTP {r.status_code}: {r.text[:350]}).")
+    try:
+        return "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"])
+    except (KeyError, IndexError, TypeError):
+        raise RuntimeError("Gemini returned no text content.")
+
+
+def _ask_free_compatible_text(provider: str, model: str, system: str, user: str,
+                              max_tokens: int, temperature: float) -> str:
+    if provider not in _TEXT_PROVIDER_DEFAULTS:
+        raise RuntimeError(f"Unsupported free text provider: {provider}")
+    env_name, endpoint, default_model = _TEXT_PROVIDER_DEFAULTS[provider]
+    key = os.environ.get(env_name)
+    if not key:
+        raise RuntimeError(f"{env_name} is not set; skipping {provider} text.")
+    if provider == "cloudflare":
+        account_id = os.environ.get("CLOUDFLARE_ACCOUNT_ID")
+        if not account_id:
+            raise RuntimeError("CLOUDFLARE_ACCOUNT_ID is not set; skipping Cloudflare text.")
+        endpoint = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1/chat/completions"
+    body = {"model": model or default_model,
+            "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+            "max_tokens": max_tokens, "temperature": temperature}
+    headers = {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}
+    if provider == "openrouter":
+        headers["X-Title"] = "Amazon Video Agent"
+    r = requests.post(endpoint, headers=headers, json=body, timeout=180)
+    if r.status_code != 200:
+        raise RuntimeError(f"{provider} text request failed (HTTP {r.status_code}: {r.text[:350]}).")
+    return _response_text(r.json())
+
+
+def _ask_free_text_provider(provider: str, cfg: dict, system: str, user: str,
+                            max_tokens: int, temperature: float) -> str:
+    model = (cfg.get("text_provider_models") or {}).get(provider)
+    if provider == "gemini":
+        return _ask_gemini_text(model or "gemini-3.8-flash", system, user, max_tokens, temperature)
+    return _ask_free_compatible_text(provider, model, system, user, max_tokens, temperature)
+
+
 # -------------------------- Multi-provider vision --------------------------
 def _vision_images(images: list[np.ndarray]) -> list[str]:
     return [jpeg_b64(im, int(_llm_cfg().get("vision_max_side", 640))) for im in images]
@@ -377,33 +436,53 @@ def _ask_vision_with_provider_failover(model: str, system: str, user: str, image
 
 def ask(model: str, system: str, user: str, images: list[np.ndarray] | None = None,
         max_tokens: int = 8000, temperature: float = 0.8) -> str:
+    cfg = _llm_cfg()
     if images:
-        if _llm_cfg().get("vision_providers"):
+        if cfg.get("vision_providers"):
             return _ask_vision_with_provider_failover(model, system, user, images, max_tokens, temperature)
-        if _llm_cfg().get("provider", "groq") != "groq":
+        if cfg.get("provider", "groq") != "groq":
             return _ask_anthropic(model, system, user, images, max_tokens, temperature)
-    elif _llm_cfg().get("provider", "groq") != "groq":
+    elif cfg.get("provider", "groq") != "groq":
         return _ask_anthropic(model, system, user, images, max_tokens, temperature)
-    # Groq: when a model's DAILY quota is gone, move on to the next model listed under llm.vision_fallbacks /
-    # llm.text_fallbacks in config.yaml (every model has its own daily quota).
+
     kind = "vision" if images else "text"
-    chain = [model] + [x for x in (_llm_cfg().get(f"{kind}_fallbacks") or []) if x != model]
-    ok, out, last = _try_models(chain, system, user, images, max_tokens, temperature, daily_seen=False)
-    if ok:
-        return out
-    if _llm_cfg().get("auto_fallbacks", True) and any(x in _exhausted for x in chain):
-        extra = _auto_candidates(kind, set(chain))      # every other suitable model your account offers
-        if extra:
-            log(f"  Also trying other {kind} models from your Groq account: {', '.join(extra)}")
-            ok, out, last2 = _try_models(extra, system, user, images, max_tokens, temperature, daily_seen=True)
-            if ok:
-                return out
-            chain = chain + extra
-            last = last or last2
-    if last is not None and not any(x in _exhausted for x in chain):
-        raise last
-    raise DailyLimitError(f"Every {kind} model has hit its daily limit today ({', '.join(chain)}). "
-                          "Waiting a minute will not help: the quotas refill gradually over about 24 hours.")
+    chain = [model] + [x for x in (cfg.get(f"{kind}_fallbacks") or []) if x != model]
+    errors = []
+    try:
+        ok, out, last = _try_models(chain, system, user, images, max_tokens, temperature, daily_seen=False)
+        if ok:
+            return out
+        if last:
+            errors.append(f"Groq: {last}")
+        if cfg.get("auto_fallbacks", True) and any(x in _exhausted for x in chain):
+            extra = _auto_candidates(kind, set(chain))
+            if extra:
+                log(f"  Also trying other {kind} models from your Groq account: {', '.join(extra)}")
+                ok, out, last2 = _try_models(extra, system, user, images, max_tokens, temperature, daily_seen=True)
+                if ok:
+                    return out
+                if last2:
+                    errors.append(f"Groq extra models: {last2}")
+    except Exception as e:
+        errors.append(f"Groq: {str(e)[:300]}")
+        log(f"  Groq generation failed; trying configured free providers ({str(e)[:160]}).")
+
+    if images:
+        raise RuntimeError("Groq vision failed. " + " | ".join(errors))
+
+    providers = cfg.get("text_providers") or ["gemini", "openrouter", "sambanova", "cloudflare", "nvidia", "zai"]
+    for provider in providers:
+        provider = str(provider).lower()
+        if provider == "groq":
+            continue
+        try:
+            model_name = (cfg.get("text_provider_models") or {}).get(provider, "default/free model")
+            log(f"  Text fallback provider: {provider} ({model_name})")
+            return _ask_free_text_provider(provider, cfg, system, user, max_tokens, temperature)
+        except Exception as e:
+            errors.append(f"{provider}: {str(e)[:220]}")
+            log(f"  {provider} text failed; moving to next free provider ({str(e)[:150]}).")
+    raise RuntimeError("All configured free text providers failed. " + " | ".join(errors))
 
 
 def _try_models(chain, system, user, images, max_tokens, temperature, daily_seen: bool):
