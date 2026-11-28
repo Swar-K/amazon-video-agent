@@ -90,6 +90,11 @@ jobs:
       INWORLD_API_KEY: ${{ secrets.INWORLD_API_KEY }}
       INWORLD_ALLOW_PAID_TTS: ${{ inputs.allow_inworld_paid_tts }}
       OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      SAMBANOVA_API_KEY: ${{ secrets.SAMBANOVA_API_KEY }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+      ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
       OPENROUTER_ALLOW_PAID_TTS: ${{ inputs.allow_paid_tts }}
     steps:
       - uses: actions/checkout@v4
