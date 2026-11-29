@@ -1,4 +1,4 @@
-# TITLE: Air purifier guide: is the WINIX 5510 right for you?
+# TITLE: Purify Dust Mite guide: is the WINIX air purifier right for you?
 # INTRO: We break down the WINIX 5510 air purifier’s features, how it works in a typical room, and who will benefit most. Find out where it shines and where it falls short.
 # TAGS: air purifier, WINIX 5510, air purifier for dust, air purifier for pets, air purifier for bedroom, home air quality, smart air purifier, HEPA filter, indoor air, auto mode
 # ANGLE: who_its_for
@@ -24,7 +24,7 @@
 
 ## features
 [6] Four stages work together: a washable fine-mesh pre-filter, an AOC carbon filter, a True HEPA filter, and optional PlasmaWave technology. | assets: A01 | p: 1
-[7] According to the manufacturer, the True HEPA filter captures 99.99 % of allergens down to 0.1 microns. | p: 2
+[7] According to the manufacturer, the True HEPA filter captures 99.99 % of allergens down to 0.1 microns and help Purify Dust Mite. | p: 2
 [8] The carbon filter is designed to reduce VOCs and typical household odors from cooking, pets, and smoke. | p: 2
 [9] Auto mode reads the built-in sensor and adjusts fan speed, while Sleep mode quiets the unit when the room goes dark. | assets: A02 | p: 1
 [x1] The manufacturer lists a CADR of 252 for dust, 247 for pollen, and 253 for smoke, giving you a sense of how quickly each contaminant type is reduced. | assets: A01 | p: 2
@@ -45,18 +45,18 @@
 [x8] App and Alexa features rely on current software versions and compatible devices, so verify that your ecosystem supports the latest WINIX Smart App updates. | p: 2
 
 ## who_for
-[15] If you’re a renter or homeowner seeking an “air purifier for dust” or “air purifier for pets” in a bedroom or living room up to 400 sq ft, this model fits the bill. | p: 1
+[15] If you’re a renter or homeowner seeking an air purifier that Purify Dust Mite or “air purifier for pets” in a bedroom or living room up to 400 sq ft, this model fits the bill. | p: 1
 [x6] If your space exceeds the 392-square-foot AHAM rating, you may need multiple units or a higher-capacity model for consistent results. | p: 2
 
 ## who_skip
-[16] Skip it if you need a combined humidifier, expect complete silence at every speed, or want guaranteed removal of all mold spores or chemicals. | p: 1
+[16] Skip it if you need a combined humidifier, expect complete silence at every speed, or want guaranteed removal of all mold spores or chemicals and completely Purify Dust Mite on surfaces. | p: 1
 [17] Also avoid it if you’re looking for a device that lifts pet hair from upholstery—that’s a cleaning task, not an air-purification one. | p: 2
 
 ## verdict
-[18] Overall, the WINIX 5510 offers solid filtration, smart features, and a modest footprint for a typical bedroom or small living area, provided you’re comfortable with periodic filter changes. | p: 1
+[18] Overall, the WINIX air purifier offers solid filtration, smart features, and a modest footprint for a typical bedroom or small living area, provided you’re comfortable with periodic filter changes. | p: 1
 
 ## outro
-[O1] If this was helpful, give the video a like, subscribe to the channel, and share it with a friend. Tell me in the comments what you think of WINIX 5510. | p: 1
+[O1] If this was helpful, give the video a like, subscribe to the channel, and share it with a friend. Tell me in the comments what you think of WINIX air purifier. | p: 1
 [O2] You'll find the product link in the description below. | p: 1
 [O3] Thanks so much for watching to the end. See you in the next video. Take care. | p: 1
 
