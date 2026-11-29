@@ -11,8 +11,8 @@
 
 
 ## hook
-[1] If you’ve ever wondered whether a single device can tame dust, pollen, and cooking odors in a bedroom, the WINIX 5510 might be worth a look. | assets: A01 | p: 1
-[2] I’m not talking about a miracle cure, just a four-stage system that promises to capture tiny particles and reduce smells. | p: 1
+[1] If you’ve ever wondered whether a single device can tame dust, pollen, and cooking odors in a bedroom, the WINIX air purifier might be worth a look. | assets: A01 | p: 1
+[2] I’m not talking about a miracle fix, just a four-stage system that promises to capture tiny particles and reduce smells. | p: 1
 [I1] Quick favour: if you haven't subscribed yet, please do. Alright, let's get started. | p: 2
 
 ## context
