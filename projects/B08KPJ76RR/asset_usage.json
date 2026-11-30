@@ -1,0 +1,141 @@
+{
+ "videos": [
+  {
+   "key": "fd2a73f057",
+   "date": "2026-11-30",
+   "project": "B08KPJ76RR",
+   "angle": "who_its_for",
+   "files": {
+    "2026-11-30 03-38-54 - Trim1.mp4": {
+     "shots": 2,
+     "starts": [
+      7.0,
+      16.0
+     ]
+    },
+    "2026-11-30 03-28-02 - Trim12.mp4": {
+     "shots": 5,
+     "starts": [
+      7.0,
+      11.0,
+      15.0,
+      19.0,
+      21.9
+     ]
+    },
+    "product_image_121.jpg": {
+     "shots": 2,
+     "starts": []
+    },
+    "2026-11-30 03-38-54 - Trim9.mp4": {
+     "shots": 1,
+     "starts": [
+      13.0
+     ]
+    },
+    "product_image_71.jpg": {
+     "shots": 2,
+     "starts": []
+    },
+    "product_image_41.jpg": {
+     "shots": 3,
+     "starts": []
+    },
+    "2026-11-30 03-28-02 - Trim2.mp4": {
+     "shots": 2,
+     "starts": [
+      13.0,
+      22.0
+     ]
+    },
+    "product_image_91.jpg": {
+     "shots": 2,
+     "starts": []
+    },
+    "2026-11-30 03-28-02 - Trim4.mp4": {
+     "shots": 2,
+     "starts": [
+      6.0,
+      15.0
+     ]
+    },
+    "product_image_51.jpg": {
+     "shots": 2,
+     "starts": []
+    },
+    "2026-11-30 03-28-02 - Trim8.mp4": {
+     "shots": 2,
+     "starts": [
+      11.0,
+      15.0
+     ]
+    },
+    "product_image_81.jpg": {
+     "shots": 2,
+     "starts": []
+    },
+    "product_image_21.jpg": {
+     "shots": 2,
+     "starts": []
+    },
+    "2026-11-30 03-38-54 - Trim3.mp4": {
+     "shots": 2,
+     "starts": [
+      18.0,
+      24.0
+     ]
+    },
+    "product_image_61.jpg": {
+     "shots": 2,
+     "starts": []
+    },
+    "2026-11-30 03-28-02 - Trim9.mp4": {
+     "shots": 2,
+     "starts": [
+      17.0,
+      21.0
+     ]
+    },
+    "2026-11-30 03-28-02 - Trim10.mp4": {
+     "shots": 2,
+     "starts": [
+      5.0,
+      13.0
+     ]
+    },
+    "product_image_01.jpg": {
+     "shots": 2,
+     "starts": []
+    },
+    "product_image_101.jpg": {
+     "shots": 2,
+     "starts": []
+    },
+    "2026-11-30 03-28-02 - Trim6.mp4": {
+     "shots": 1,
+     "starts": [
+      15.0
+     ]
+    },
+    "2026-11-30 03-38-54 - Trim7.mp4": {
+     "shots": 2,
+     "starts": [
+      12.0,
+      16.0
+     ]
+    },
+    "product_image_11.jpg": {
+     "shots": 1,
+     "starts": []
+    },
+    "8.mp4": {
+     "shots": 2,
+     "starts": [
+      1.1,
+      2.0
+     ]
+    }
+   }
+  }
+ ]
+}
