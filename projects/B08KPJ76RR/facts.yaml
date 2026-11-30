@@ -1,1 +1,181 @@
+# ------------------------------------------------------------------
+# Copy this whole folder to projects/<ASIN>/ and fill it in.
+# The script writer may ONLY use what is written here. Anything you
+# leave out will simply not be said. More real facts = better video.
+# ------------------------------------------------------------------
+asin: B08KPJ76RR
+product_name: "Blueair Blue Pure 511i Max Air Purifier"
+brand: "BLUEAIR"
+short_name: "Blueair 511i Max"
+category: "Home"
+audience: "Homeowners and renters who want a compact smart air purifier for bedrooms, home offices, apartments, and other small indoor spaces."
 
+# Your Amazon affiliate link (SiteStripe short link amzn.to/xxxx, or an amazon.* link with your tag=).
+# Third-party link shorteners / cloakers are not allowed in Associates.
+affiliate_url: "https://link.amazon/B0evjHjD4"
+
+# What the brand/listing SAYS (the video will attribute these: "the brand says ...").
+# Type them yourself in your own words. Do not paste customer reviews, prices or star ratings.
+manufacturer_claims:
+  - "Uses Blueair HEPASilent dual filtration technology with particle and carbon filtration."
+  - "The manufacturer states that the filtration system captures 99.97% of airborne particles down to 0.1 microns under its stated test conditions."
+  - "Designed to capture airborne dust, pollen, smoke particles, pet dander, and other particles."
+  - "The carbon filter is designed to help reduce certain household odors."
+  - "The manufacturer recommends a room size of approximately 237 square feet for 4.8 air changes per hour."
+  - "The manufacturer states that it can clean 569 square feet in 30 minutes and 1,138 square feet in one hour."
+  - "Includes Auto mode, which adjusts fan speed based on detected air quality."
+  - "Includes Night mode for quieter operation."
+  - "Includes Wi-Fi connectivity and control through the Blueair app."
+  - "Includes integrated air-quality sensors."
+  - "The manufacturer lists a sound level as low as 19 dB on the lowest setting and up to 42 dB on the highest fan speed."
+  - "The manufacturer lists a filter life of up to nine months, depending on usage and pollutant levels."
+  - "The manufacturer states that registering the product can extend the one-year warranty to three years; terms and conditions apply."
+  - "The washable fabric pre-filter is designed to be cleaned and reused."
+
+# Hard specs you can verify on the product / box / brand site.
+specs:
+  - "Product: Blueair Blue Pure 511i Max Air Purifier."
+  - "ASIN: B08KPJ76RR."
+  - "Brand: BLUEAIR."
+  - "Model number: 3132111100."
+  - "UPC: 689122026619."
+  - "Filter type: Particle & Carbon."
+  - "Filtration technology: HEPASilent dual filtration."
+  - "Recommended room size: 237 square feet at 4.8 air changes per hour."
+  - "Manufacturer-listed cleaning coverage: 569 square feet in 30 minutes and 1,138 square feet in one hour."
+  - "Clean Air Delivery Rate (CADR): 159 for dust, 174 for pollen, and 153 for smoke."
+  - "Noise range listed by the manufacturer: 19–42 dB."
+  - "Power consumption listed by the manufacturer: 17 watts."
+  - "Dimensions: approximately 14.5 x 9.3 x 9.3 inches."
+  - "Weight: approximately 4.2 pounds."
+  - "Air outlet: top."
+  - "Fan speed options: 1, 2, 3, 4, Auto, and Night."
+  - "Includes Wi-Fi connectivity and app control."
+  - "Includes integrated air-quality sensors."
+  - "The pre-filter is washable."
+  - "The manufacturer lists filter life of up to nine months, depending on usage and pollutant levels."
+  - "The manufacturer lists a one-year warranty, with an option to extend it to three years through registration; terms apply."
+  - "Actual air-cleaning performance depends on room size, fan setting, pollutant levels, filter condition, and placement."
+
+# YOUR OWN observations from actually handling the product. This is what makes the video
+# yours (and keeps it clear of YouTube's 'inauthentic content' rules). Aim for 6+ lines.
+hands_on_notes:
+  - "These are practical observations based on the supplied product information, not firsthand testing."
+  - "The 511i Max is a compact purifier intended for small rooms rather than a whole-home solution."
+  - "The manufacturer's 237-square-foot recommended room size is tied to 4.8 air changes per hour."
+  - "The larger 569-square-foot and 1,138-square-foot figures describe cleaning over 30 minutes and one hour, respectively; they should not be presented as equivalent to the recommended 4.8-air-change room size."
+  - "The Particle & Carbon filter combines particle filtration with carbon intended to help reduce certain odors."
+  - "The washable fabric pre-filter provides a reusable layer that buyers can clean as directed."
+  - "Auto mode uses the integrated sensors to adjust fan speed, while Night mode is intended for quieter operation."
+  - "Wi-Fi and app control may be useful for users who want to manage the purifier remotely."
+  - "The 19 dB figure applies to the lowest setting; the purifier is not silent at every fan speed."
+  - "The filter-life estimate is up to nine months, not a guaranteed replacement interval for every home."
+  - "This is an air purifier, not a humidifier or a purifier-humidifier combination."
+  - "Do not describe these notes as personal testing unless the product has actually been handled and tested."
+
+pros:
+  - "Compact design intended for small rooms."
+  - "HEPASilent dual filtration with particle and carbon filtration."
+  - "Manufacturer-stated capture of 99.97% of airborne particles down to 0.1 microns under its stated test conditions."
+  - "Recommended room size of 237 square feet at 4.8 air changes per hour."
+  - "Auto mode adjusts fan speed based on detected air quality."
+  - "Night mode and a manufacturer-listed low setting of 19 dB."
+  - "Wi-Fi connectivity and Blueair app control."
+  - "Integrated air-quality sensors."
+  - "Washable fabric pre-filter."
+  - "Manufacturer-listed filter life of up to nine months."
+
+cons:
+  - "Designed for small rooms; not a substitute for a larger-capacity purifier in a large space."
+  - "The larger coverage figures use different cleaning intervals and should not be confused with the 237-square-foot recommended room size."
+  - "The main filter requires periodic replacement."
+  - "Filter replacement adds an ongoing ownership cost."
+  - "The lowest noise figure does not mean the purifier is silent at every setting."
+  - "Wi-Fi and app features depend on compatible devices and services."
+  - "The purifier does not humidify the air."
+  - "Actual cleaning performance varies with room size, fan setting, filter condition, and pollutant levels."
+
+not_for:
+  - "People who need an air purifier and humidifier in one appliance."
+  - "People seeking a large-room or whole-home purifier."
+  - "Anyone expecting guaranteed removal of every indoor pollutant, gas, or chemical."
+  - "People expecting the purifier to remove pet hair from floors, furniture, or fabrics."
+  - "Anyone expecting guaranteed allergy or asthma symptom relief."
+  - "People who do not want to clean the pre-filter or replace the main filter."
+  - "Anyone expecting the purifier to remediate mold growth or fix moisture problems."
+  - "People who expect the largest advertised coverage figure to represent the same air-change rate as the recommended room size."
+
+# Optional extras
+use_cases:
+  - "air purifier for bedroom"
+  - "air purifier for small room"
+  - "air purifier for home office"
+  - "air purifier for apartment"
+  - "air purifier for dust"
+  - "air purifier for pets and pet dander"
+  - "air purifier for pollen"
+  - "air purifier for airborne smoke particles"
+  - "air purifier for certain household odors"
+  - "compact smart air purifier"
+  - "air purifier with app control"
+  - "air purifier with Auto and Night modes"
+  - "indoor air filtration for a small room"
+
+notes: |
+  SEO keywords:
+  - "air purifier"
+  - "air purifier and humidifier"
+  - "air purifier for dust"
+  - "air purifier for pets"
+  - "air purifier for mold"
+  - "air purifier for smoke and odor"
+  - "air purifier for bedroom"
+  - "air purifier for allergies"
+  - "air purifier for small room"
+  - "best air purifier"
+  - "air purifier for large room"
+  - "air purifier for home"
+  - "air purifier for apartment"
+  - "air purifier for pet hair"
+  - "air purifier for allergies and asthma"
+  - "air purifier for smoke and odors"
+
+  Keyword usage guidance:
+  - Use "air purifier" as the main product keyword.
+  - Naturally incorporate "air purifier for bedroom," "air purifier for
+    small room," "air purifier for dust," and "air purifier for pets"
+    where relevant.
+  - Use "air purifier for pet hair" carefully. Explain that the unit
+    filters airborne particles; it does not remove pet hair from
+    floors, furniture, or fabrics.
+  - Use "air purifier for smoke and odors" only within the product's
+    stated filtration capabilities. Do not promise complete smoke
+    or odor removal.
+  - Use "air purifier for allergies" and "air purifier for allergies
+    and asthma" as search-intent phrases, not as promises of symptom
+    relief, prevention, or treatment.
+  - Use "air purifier for mold" only to clarify that filtering some
+    airborne particles is not mold remediation and does not remove
+    mold growth or correct moisture problems.
+  - Use "air purifier and humidifier" only to explain that this model
+    does not humidify and is not a purifier-humidifier combination.
+  - Use "air purifier for large room" only when explaining the
+    manufacturer's cleaning-time figures and their limitations.
+  - When mentioning 237 square feet, identify it as the recommended
+    room size at 4.8 air changes per hour.
+  - When mentioning 569 square feet or 1,138 square feet, include
+    the corresponding 30-minute or one-hour cleaning interval.
+  - Use "best air purifier" only as a search-intent phrase, not as an
+    unsupported ranking or universal claim.
+  - Do not claim that the product removes all pollutants, all mold,
+    all smoke, or all odors.
+  - Do not claim that it prevents, treats, or cures allergies or asthma.
+  - Do not claim guaranteed health benefits or medical outcomes.
+  - Do not claim that the product humidifies the air.
+  - Do not invent firsthand testing, customer feedback, prices,
+    ratings, or sales figures.
+  - Recheck the current Amazon listing before using price, rating,
+    review count, availability, or included accessories in content.
+
+# angle: compact_smart_air_purifier_for_small_rooms_with_auto_night_and_app_control
+# assets_allow: []
