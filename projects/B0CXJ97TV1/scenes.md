@@ -1,0 +1,14 @@
+# SCENES for B0CXJ97TV1  (AI-generated clips, about 5 seconds each)
+# Next: run notebooks/make_ai_clips.ipynb on a free GPU (Kaggle or Colab). It writes ai_s01.mp4 ... into assets/.
+# Edit prompts freely. Keep every scene faceless and free of product-performance claims. Delete a line to skip a scene.
+# Format:  [id] type: mood|product | ref: none|photo file name | prompt: ...
+
+[s01] type: product | ref: Black_01.jpg | prompt: A sleek black purifier stands on a nightstand beside a softly lit bedside lamp; a gentle push‑in reveals the digital display glowing faintly. Warm ambient light spills across the brushed metal, while a slow drift of dust motes adds quiet depth, evoking calm nighttime air.
+[s02] type: product | ref: Grey_01.jpg | prompt: From a low angle, the white purifier rests on a wooden shelf in a sun‑drenched living room. The camera tilts upward slowly, catching a subtle rim light that outlines its silhouette, while a faint breeze stirs a sheer curtain, suggesting fresh, unobtrusive airflow.
+[s03] type: product | ref: White_01.jpg | prompt: A close, static frame shows the purifier’s front panel; a soft light sweep glides across the digital display, highlighting the touch controls. In the background, a blurred cat silhouette lounges, its tail flicking, reinforcing a serene, pet‑friendly home atmosphere.
+[s04] type: mood | ref: none | prompt: Hands gently lift a soft, white pillow onto a neatly made bed; morning light streams through sheer curtains, casting a calm glow. The camera pushes in slowly, focusing on the fabric’s texture as a subtle dust mote drifts by, implying a fresh, clean space.
+[s05] type: mood | ref: none | prompt: Silhouetted feet step onto a plush rug in a cozy bedroom; a soft nightstand lamp casts a warm halo. The camera tilts down slowly, following the gentle motion, suggesting a tranquil environment ready for restful sleep.
+[s06] type: mood | ref: none | prompt: A hand reaches for a sleek, modern alarm clock on a bedside table; the clock’s soft glow reflects off a nearby mirror. The camera pushes in, emphasizing the calm, organized nightstand setup that hints at quiet, undisturbed rest.
+[s07] type: mood | ref: none | prompt: A pet cat stretches lazily on a sunlit windowsill, its tail flicking. The camera drifts right, catching the play of light on the floor and the subtle movement of curtains, conveying a peaceful, pet‑friendly home atmosphere.
+[s08] type: mood | ref: none | prompt: A hand adjusts a simple, minimalist curtain rod, letting a gentle breeze flutter sheer fabric. The camera tilts upward slowly, revealing a bright, airy living space with soft shadows, suggesting a fresh, breathable environment.
+[s09] type: mood | ref: none | prompt: A pair of hands place a small, decorative bowl of pebbles on a coffee table; a soft lamp casts a warm pool of light. The camera drifts forward, focusing on the calm, organized surface that hints at quiet, everyday serenity.
