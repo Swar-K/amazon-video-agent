@@ -1,5 +1,5 @@
-# TITLE: VOOPNU Air Purifier DH-JH12 Review for Small Rooms
-# INTRO: We look at the VOOPNU DH-JH12, a compact air purifier aimed at bedrooms and apartments. I walk through its design, filtration, and real‑world use.
+# TITLE: VOOPNU Air Purifier Review: Is It a Good Home Air Purifier for smoke and odor?
+# INTRO: We look at the VOOPNU Air Purifier for smoke and odor, a compact air purifier aimed at bedrooms and apartments. I walk through its design, filtration, and real‑world use.
 # TAGS: air purifier, portable air purifier, air purifier for bedroom, air purifier for pets, air purifier for dust, true HEPA filter, small room air purifier, air purifier for smoke and odors, air purifier for apartment, air purifier for allergies
 # ANGLE: problem_solution
 #
@@ -16,7 +16,7 @@
 [I1] If you're new here, subscribe to the channel. Let's dive in. | p: 2
 
 ## context
-[3] The VOOPNU DH-JH12 is marketed as a compact solution for those exact issues, fitting on a nightstand. | assets: A06 | p: 1
+[3] The VOOPNU Air Purifier for smoke and odor is marketed as a compact solution for those exact issues, fitting on a nightstand. | assets: A06 | p: 1
 
 ## overview
 [4] It’s a white, cylindrical unit about six and a half inches square and weighs under three pounds. | callout: 6.7" square | assets: A06 | p: 1
@@ -59,11 +59,11 @@
 [21] Also avoid if you rely on verified CADR numbers or need a washable filter for cost reasons. | p: 2
 
 ## verdict
-[22] Overall, the VOOPNU DH-JH12 delivers solid three-stage filtration in a portable package, ideal for small rooms and nighttime use. | p: 1
+[22] Overall, the VOOPNU Air Purifier for smoke and odor delivers solid three-stage filtration in a portable package, ideal for small rooms and nighttime use. | p: 1
 [23] Just keep expectations realistic about coverage and don’t expect it to replace a humidifier or solve mold issues. | p: 2
 
 ## outro
-[O1] If you enjoyed this, please like the video, subscribe, and share it with someone who could use it. And tell me in the comments what you think of VOOPNU DH-JH12. | p: 1
+[O1] If you enjoyed this, please like the video, subscribe, and share it with someone who could use it. And tell me in the comments what you think of VOOPNU Air Purifier for smoke and odor. | p: 1
 [O2] You'll find the product link in the description below. | p: 1
 [O3] Thank you very much for watching the whole video. Hope to see you in the next video. Take care. | p: 1
 
