@@ -1,0 +1,14 @@
+# SCENES for B0DY4S3HP2  (AI-generated clips, about 5 seconds each)
+# Next: run notebooks/make_ai_clips.ipynb on a free GPU (Kaggle or Colab). It writes ai_s01.mp4 ... into assets/.
+# Edit prompts freely. Keep every scene faceless and free of product-performance claims. Delete a line to skip a scene.
+# Format:  [id] type: mood|product | ref: none|photo file name | prompt: ...
+
+[s01] type: product | ref: product_image_01.jpg | prompt: The white cylindrical purifier sits on a minimalist nightstand, blue-lit top grille glowing faintly. A soft rim light sweeps across its sleek surface as the camera slowly dollies forward, emphasizing its compact form and quiet presence in a dim bedroom.
+[s02] type: product | ref: product_image_11.jpg | prompt: Isometric view of a modern home interior, the purifier positioned near a sofa. Subtle light bounces off surrounding furniture, and the camera orbits gently around the device, highlighting its 360-degree intake design without showing any airflow graphics.
+[s03] type: product | ref: product_image_21.jpg | prompt: Close-up of the cylindrical filter illustration, three distinct layers labeled, set against a clean white backdrop. A slow push‑in reveals texture of each layer, while a soft light glides across, underscoring the multi‑stage filtration concept.
+[s04] type: mood | ref: none | prompt: A cozy bedroom at dawn, soft morning light filters through sheer curtains, casting gentle gradients on a neatly made bed. A hand reaches from the side to adjust a slim bedside lamp, the camera drifts slowly from the floor upward, evoking calm and freshness.
+[s05] type: mood | ref: none | prompt: A sunlit living room with a plush rug, a cat stretches lazily on a windowsill. Warm amber light pools on the floor, while the camera pushes in from a corner, focusing on the cat's silhouette and the tranquil atmosphere of a quiet home.
+[s06] type: mood | ref: none | prompt: An apartment balcony at twilight, city lights glimmer in the distance. A gentle breeze moves a hanging plant, the camera tilts upward to capture the fading sky, conveying serene urban living and the promise of clean indoor air.
+[s07] type: mood | ref: none | prompt: A child’s bedroom at night, a plush toy sits beside a small bookshelf. Moonlight streams through a window, casting silvery patterns on the floor, while the camera tilts slowly upward, evoking a sense of safety and restful sleep.
+[s08] type: mood | ref: none | prompt: A sleek kitchen with stainless steel appliances, a bowl of fresh fruit on the counter. Natural light pours from a skylight, the camera glides across the countertop, highlighting cleanliness and the inviting aroma of a tidy home.
+[s09] type: mood | ref: none | prompt: A pet owner gently brushes a sleeping dog on a soft rug, daylight filters through blinds creating striped shadows. The camera pushes in from the floor, focusing on the hand’s motion, conveying care for pet dander in a calm domestic setting.
