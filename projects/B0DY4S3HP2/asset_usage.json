@@ -1,0 +1,141 @@
+{
+ "videos": [
+  {
+   "key": "8c98c2c728",
+   "date": "2026-12-06",
+   "project": "B0DY4S3HP2",
+   "angle": "problem_solution",
+   "files": {
+    "2026-12-05 21-09-40 - Trim9.1.mp4": {
+     "shots": 3,
+     "starts": [
+      12.0,
+      16.0,
+      18.9
+     ]
+    },
+    "product_image_41.jpg": {
+     "shots": 2,
+     "starts": []
+    },
+    "2026-12-05 21-09-40 - Trim3.1.mp4": {
+     "shots": 3,
+     "starts": [
+      5.0,
+      11.0,
+      19.0
+     ]
+    },
+    "2026-12-05 20-45-04 - Trim1.4.mp4": {
+     "shots": 3,
+     "starts": [
+      5.0,
+      17.0,
+      21.0
+     ]
+    },
+    "product_image_91.jpg": {
+     "shots": 2,
+     "starts": []
+    },
+    "2026-12-05 20-45-04 - Trim11.mp4": {
+     "shots": 2,
+     "starts": [
+      7.0,
+      17.0
+     ]
+    },
+    "product_image_21.jpg": {
+     "shots": 3,
+     "starts": []
+    },
+    "2026-12-05 20-45-04 - Trim2.mp4": {
+     "shots": 3,
+     "starts": [
+      3.0,
+      11.0,
+      15.0
+     ]
+    },
+    "product_image_11.jpg": {
+     "shots": 3,
+     "starts": []
+    },
+    "2026-12-05 20-45-04 - Trim6.mp4": {
+     "shots": 2,
+     "starts": [
+      12.0,
+      16.0
+     ]
+    },
+    "2026-12-05 21-09-40 - Trim1.1.mp4": {
+     "shots": 3,
+     "starts": [
+      1.0,
+      9.0,
+      17.0
+     ]
+    },
+    "product_image_81.jpg": {
+     "shots": 2,
+     "starts": []
+    },
+    "2026-12-05 21-09-40 - Trim6.1.mp4": {
+     "shots": 2,
+     "starts": [
+      8.0,
+      12.0
+     ]
+    },
+    "product_image_71.jpg": {
+     "shots": 2,
+     "starts": []
+    },
+    "9.mp4": {
+     "shots": 2,
+     "starts": [
+      1.2,
+      2.0
+     ]
+    },
+    "product_image_31.jpg": {
+     "shots": 2,
+     "starts": []
+    },
+    "2026-12-05 21-09-40 - Trim7.1.mp4": {
+     "shots": 2,
+     "starts": [
+      14.0,
+      18.0
+     ]
+    },
+    "product_image_01.jpg": {
+     "shots": 3,
+     "starts": []
+    },
+    "2026-12-05 21-09-40 - Trim8.mp4": {
+     "shots": 2,
+     "starts": [
+      19.0,
+      20.5
+     ]
+    },
+    "product_image_51.jpg": {
+     "shots": 2,
+     "starts": []
+    },
+    "2026-12-05 21-09-40 - Trim3.mp4": {
+     "shots": 2,
+     "starts": [
+      7.0,
+      18.0
+     ]
+    },
+    "product_image_61.jpg": {
+     "shots": 3,
+     "starts": []
+    }
+   }
+  }
+ ]
+}
