@@ -17,7 +17,7 @@ on:
         default: auto
         options: [auto, short]
       template:
-        description: "Visual template (render/all): best = modern, one = clean minimal, two = bold vibrant, three = dark cinematic, four = modern glass"
+        description: "Visual template (render/all): for List videos, one = Neon Purple, two = Black & Champagne; three/four unchanged. best remains unchanged."
         type: choice
         default: best
         options: [best, one, two, three, four]
