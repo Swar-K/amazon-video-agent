@@ -12,19 +12,23 @@ keywords:                      # phrases viewers search for (5-15 is plenty; the
   - Air purifier for dust
   - Air purifier for better air quality
   - Air purifier for home and office
+  - Air purifier for large room and small room and apartments
+  - Air purifier for odors and mold
+  - Air purifier for allergies and asthma
+  - Air purifier for for smoke smell and pet dander
 products:                      # YOUR ranking: #1 is the first line
   - id: B01728NLRG
-    label: "Best all-round"            # optional, your own words for this pick (no price words)
-    best_for: "hot gym sessions"       # optional: who it suits
+    label: "Best air quality"            # optional, your own words for this pick (no price words)
+    best_for: "home and office"       # optional: who it suits
   - id: B0DJG1731C
-    best_for: "long outdoor days"
+    best_for: "office and quiet places"
   - id: B08KPJ76RR
     label: "Best all-round"            # optional, your own words for this pick (no price words)
-    best_for: "hot gym sessions"       # optional: who it suits
+    best_for: "large room"       # optional: who it suits
   - id: B0CXJ97TV1
-    best_for: "long outdoor days"                         # a plain product folder name also works
+    best_for: "indoor air quality"                         # a plain product folder name also works
     - id: B0DY4S3HP2
-    best_for: "long outdoor days"
+    best_for: "small apartments"
 order: countdown               # countdown = show #N first and #1 last (usual)  |  ascending = #1 first
 criteria: "I ranked these by how comfortable they were to use on a hot day and how easy they were to use, based on my own notes."
 category: "Home"
