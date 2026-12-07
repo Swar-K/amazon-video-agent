@@ -1,0 +1,138 @@
+# ------------------------------------------------------------------
+# Copy this whole folder to projects/<ASIN>/ and fill it in.
+# The script writer may ONLY use what is written here. Anything you
+# leave out will simply not be said. More real facts = better video.
+# ------------------------------------------------------------------
+asin: B0DY4S3HP2
+product_name: VOOPNU Air Purifier DH-JH12
+brand: VOOPNU
+short_name: VOOPNU DH-JH12
+category: Home Air Purifier
+audience:
+  - People looking for a compact bedroom air purifier
+  - Pet owners concerned about airborne pet dander
+  - People seeking filtration for dust, pollen, smoke, and odors
+  - Apartment residents and small-room users
+  - Buyers looking for a lightweight, portable air purifier
+
+# affiliate URL instructions...
+affiliate_url: https://link.amazon/B08zp4IaU
+
+# manufacturer claims
+manufacturer_claims:
+  - H13 True HEPA filtration captures at least 99.97% of airborne particles measuring 0.3 microns, according to the manual's stated test claim.
+  - Three-layer filtration combines a pre-filter, H13 True HEPA filter, and activated carbon filter.
+  - 360-degree air intake.
+  - Activated carbon filtration is designed to help absorb smoke, fumes, VOCs, and odors.
+  - Sleep-mode noise is advertised as low as 22 dB.
+  - Advertised coverage is up to 1,076 square feet, but the manual specifies 5 air changes per hour in a 250-square-foot room. Do not imply the same purification rate across 1,076 square feet.
+
+# hard specs
+specs:
+  - Model number: DH-JH12.
+  - Color: White.
+  - Dimensions: 6.69 x 6.69 x 9.84 inches.
+  - Weight: approximately 2.56 pounds.
+  - Filter type: 3-in-1 H13 True HEPA filter with pre-filter and activated carbon.
+  - Particle retention size: 0.3 microns.
+  - Air intake: 360 degrees.
+  - Fan speeds: 3.
+  - Noise level: as low as 22 dB, according to the listing.
+  - Power consumption: 5 watts, according to the listed specifications.
+  - Controls: button/touch-sensitive controls.
+  - Timer function.
+  - Sleep mode.
+  - Aroma tray for optional essential oils.
+  - Power source: corded electric.
+  - The manual identifies a filter replacement indicator.
+  - The manual specifies up to 1,076 square feet as an advertised coverage figure and 5 air changes per hour in a 250-square-foot room.
+
+# notes from handling, but do not falsely claim personal testing
+hands_on_notes:
+  - This is a small, lightweight cylindrical-style air purifier designed for compact placement.
+  - Its 360-degree intake draws air from around the unit.
+  - The pre-filter captures larger particles such as hair and fibers before air reaches the HEPA filter.
+  - The H13 HEPA layer is intended to capture fine airborne particles, while activated carbon targets certain gases and odors.
+  - The purifier has three fan speeds and a sleep mode.
+  - The aroma tray allows optional fragrance use; it is not an air-cleaning feature.
+  - The 22 dB figure is an advertised low-noise claim, not a measurement verified independently.
+  - The 1,076-square-foot coverage claim needs careful explanation. The manual also states 5 air changes per hour in a 250-square-foot room. Do not describe it as delivering 5 air changes per hour across 1,076 square feet.
+  - The filter is not described as washable in the available manual. Do not tell viewers to wash the HEPA filter.
+  - The purifier does not add humidity to the room.
+
+pros:
+  - Compact and lightweight design.
+  - Three-stage filtration with pre-filter, H13 True HEPA, and activated carbon.
+  - 360-degree air intake.
+  - Three fan speeds and sleep mode.
+  - Timer function.
+  - Optional aroma tray.
+  - Low advertised power consumption of 5 watts.
+
+cons:
+  - No independently verified CADR figure was found.
+  - Large-area coverage claim needs context and should not be treated as equivalent to the stated 250-square-foot, 5-ACH performance.
+  - The main filter requires replacement; do not assume it is washable.
+  - Small physical size does not establish suitability for large rooms.
+  - Aroma use does not replace filtration or removal of odor sources.
+  - Does not function as a humidifier.
+
+not_for:
+  - Buyers who need a combined air purifier and humidifier.
+  - Buyers who need verified CADR-based performance for a large room.
+  - People expecting an air purifier to remove pet hair already settled on furniture or floors.
+  - People expecting it to eliminate mold growth or fix moisture problems.
+  - Buyers who want a washable HEPA filter.
+  - Buyers who need independently verified smoke or odor removal performance.
+
+# Optional extras
+use_cases:
+  - Bedroom air filtration.
+  - Compact-room air cleaning.
+  - Helping capture airborne dust and pollen.
+  - Filtering airborne pet dander.
+  - Supporting indoor particle filtration during periods of smoke or poor outdoor air quality.
+  - Optional fragrance use through the aroma tray.
+
+notes: |
+  SEO keywords:
+  - air purifier
+  - air purifier and humidifier
+  - air purifier for dust
+  - air purifier for pets
+  - air purifier for mold
+  - air purifier for smoke and odors
+  - air purifier for bedroom
+  - air purifier for large bedroom
+  - air purifier for small room
+  - best air purifier
+  - air purifier for large room
+  - air purifier for home
+  - air purifier for apartment
+  - indoor air quality
+  - air purifier for pet hair
+  - air purifier for allergies and asthma
+  - air purifier for pollution
+  - air purifier with AQI
+  - portable air purifier
+  - smart air purifier
+  - air purifier with carbon filter
+  - true HEPA filter
+  - dust vs pet dander
+  - air purifier for smoke smell
+
+  Keyword usage guidance:
+  - Use "air purifier" as the main product category phrase.
+  - Use bedroom, small-room, and portable naturally when describing its compact dimensions.
+  - Use dust, pollen, pet dander, smoke, and odor phrases only in the context of the stated filtration system.
+  - Explain that an air purifier and humidifier are different devices; this model does not humidify.
+  - For mold-related searches, clarify that filtration may capture some airborne particles but does not remove mold growth or solve moisture problems.
+  - For pet hair searches, distinguish airborne dander and particles from larger hair that has settled on surfaces.
+  - Do not claim that this purifier treats allergies or asthma.
+  - Do not call it a smart air purifier or claim app/Wi-Fi control; the available documentation describes button controls.
+  - Do not claim a verified AQI sensor or automatic air-quality monitoring.
+  - Do not claim verified large-room performance based only on the 1,076-square-foot figure.
+  - Do not invent personal testing results, customer feedback, sales figures, keyword search volumes, or product performance measurements.
+
+# angle: A compact, lightweight air purifier for bedroom and small-room buyers, highlighting its 3-in-1 H13 HEPA and activated carbon filtration, 360-degree intake, and simple controls while carefully explaining the advertised room-coverage claim.
+# assets_allow: [product_images, manufacturer_images, product_detail_footage]

@@ -16,6 +16,8 @@ from . import tts as V
 from .common import load_config, log
 from .llm import DailyLimitError
 from .overlay import build_overlays
+from .list_visuals import ListShowcase
+from .compare_visuals import CompareShowcase
 from .templates import apply_template, tpl_of
 from .project import POLICY_RULES, apply_disclosure, check_text, load_project, stores_of, strip_allowed_stores, validate_facts
 
@@ -109,7 +111,7 @@ def cmd_scenes(args):
 def cmd_preview(args):
     """One sample picture per template, so you can compare the looks before rendering a whole video."""
     from .preview import render_template_preview
-    args.no_vision = True   # the preview only needs a photo; the face/price screening still runs on real renders
+    args.no_vision = True   # the preview only needs a photo; price/shop-UI screening still runs on real renders
     cfg, project, entries, _ = _prep(args)
     out = render_template_preview(project, cfg, entries, only=getattr(args, "template", None))
     log(f"\nTemplate preview saved: {out}")
@@ -225,6 +227,13 @@ def run_render(args, cfg, project, entries, warns, script):
                          product_labels=project.compare["labels"] if project.compare else None, kind=kind, rank_notes=rank_notes,
                          endcard_line={"list": "Links to every product in the description",
                                        "compare": "Links to each product in the description"}.get(kind, "Link in the description"))
+    if kind == "list" and project.compare:
+        ovs.append(ListShowcase(tl.rows, tl.total, project.compare["products"],
+                                   project.compare["labels"], project.compare.get("rank_labels"),
+                                   project.compare.get("best_for"), cfg))
+    elif kind == "compare" and project.compare:
+        ovs.append(CompareShowcase(tl.rows, tl.total, project.compare["products"],
+                                   project.compare["labels"], project.compare["config"].get("compare_points"), cfg))
     silent = out / "_video_only.mp4"
     log(f"Rendering {len(shots)} shots at {W}x{H} ...")
     R.render_video(shots, ovs, tl.total, cfg, silent, out / "ffmpeg.log", max_seconds=args.max_seconds)
@@ -263,7 +272,7 @@ def cmd_eleven_voices(args):
 
 
 def main(argv=None):
-    p = argparse.ArgumentParser(prog="adagent", description="Faceless Amazon product-ad video builder (you supply the footage).")
+    p = argparse.ArgumentParser(prog="adagent", description="Amazon product-ad video builder (you supply the footage).")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     def common(sp, voice=False, script=False, render=False):

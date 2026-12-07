@@ -57,7 +57,7 @@ def strip_allowed_stores(text: str, allow=()) -> str:
 
 
 AMAZON_LINK_RE = re.compile(
-    r"^https://((www\.)?amazon\.[a-z.]{2,6}/|amzn\.(to|eu|asia)/|a\.co/)", re.I
+    r"^https://((www\.)?amazon\.[a-z.]{2,6}/|link\.amazon/|amzn\.(to|eu|asia)/|a\.co/)", re.I
 )
 
 
@@ -276,13 +276,13 @@ def validate_facts(project: Project) -> tuple[list[str], list[str]]:
         errors.append("facts.yaml: store must be  amazon  or  aliexpress  (or left out: it is detected from affiliate_url).")
     elif url and store == "amazon" and not AMAZON_LINK_RE.match(url):
         errors.append(
-            "facts.yaml: affiliate_url must be an Amazon link (amazon.*, amzn.to, amzn.eu or a.co). "
+            "facts.yaml: affiliate_url must be an Amazon link (amazon.*, link.amazon, amzn.to, amzn.eu or a.co). "
             "Third-party link shorteners/cloakers are not allowed in Associates. "
             "For an AliExpress product add  store: aliexpress  and use your AliExpress affiliate link."
         )
     elif url and store == "aliexpress" and not ALIEXPRESS_LINK_RE.match(url):
         errors.append("facts.yaml: store is aliexpress, so affiliate_url must be an AliExpress link (aliexpress.*, s.click.aliexpress.com or a.aliexpress.com).")
-    if url and store == "amazon" and "amazon." in url and "tag=" not in url:
+    if url and store == "amazon" and "amazon." in url and "link.amazon/" not in url.lower() and "tag=" not in url:
         warnings.append("affiliate_url has no tag=YOURID-20 parameter, so it will not earn commission.")
     if store == "aliexpress":
         warnings.append("AliExpress listing photos and videos belong to the sellers: use your OWN photos and clips (for example from the parcel you "
@@ -342,13 +342,13 @@ POLICY_RULES = [
      r"\d[\d,.]*\+?\s+(orders|sold)|orders? (sold|placed)|(store|seller) rating|top[- ]rated seller|(choice|best[- ]?seller) (badge|label))\b",
      "shipping, seller or order-count claim (changes constantly)"),
     (r"\bhands[- ]on notes?\b|\bthe notes (say|mention|state)\b|\baccording to (my|the) (notes|facts)\b", "refers to your notes/facts out loud (speak in the first person or say 'the brand says')"),
-    (r"\$\s?\d|\b\d[\d,.]*\s?(usd|dollars?|bucks|euros?|pounds?)\b", "mentions a price"),
+    (r"\$\s?\d|\b\d[\d,.]*\s?(usd|dollars?|bucks|euros?)\b", "mentions a price"),
     (r"\b\d(\.\d)?\s*(out of 5|/5|stars?)\b|\bfive[- ]star\b|\bstar rating", "mentions a star rating"),
     (r"\b\d[\d,]*\s+(customer\s+)?(reviews|ratings)\b", "mentions a review/rating count"),
     (r"\b(customers?|reviewers?|buyers?|shoppers?)\s+(say|said|love|loved|report|reported|complain|praise|rave)", "paraphrases customer reviews"),
     (r"\bamazon'?s\s+choice\b|\bbest[- ]?sell(er|ing)\b|\b#\s?1\b", "uses an Amazon badge/ranking"),
     (r"\b(on sale|discounts?|coupons?|limited[- ]time|\d+\s?% off|percent off|price drop|lowest price|cheapest|free shipping|prime day|black friday|cyber monday)\b|\b(great|good|best|amazing|hot)\s+deals?\b", "uses price/promotion language"),
-    (r"\b(walmart|target|best buy|ebay|aliexpress|temu|etsy)\b", "names another retailer"),
+    (r"\b(walmart|target|best buy|ebay|temu|etsy)\b", "names another retailer"),
     (r"\b(cures?|heals?|clinically proven|medically proven|fda[- ]approved)\b", "makes a health claim"),
 ]
 STYLE_RULES = [

@@ -1,0 +1,114 @@
+# ------------------------------------------------------------------
+# Copy this whole folder to projects/<ASIN>/ and fill it in.
+# The script writer may ONLY use what is written here. Anything you
+# leave out will simply not be said. More real facts = better video.
+# ------------------------------------------------------------------
+asin: B0CXJ97TV1
+product_name: MOOKA Air Purifier for Home Bedroom Large Room
+brand: MOOKA
+short_name: MOOKA KJ190H
+category: Home Air Purifier
+audience:
+  - People looking for an air purifier for bedrooms or home use
+  - Pet owners concerned about airborne pet dander and dust
+  - People seeking filtration for dust, pollen, smoke, and odors
+  - Apartment and small-to-medium room users
+  - Buyers looking for a purifier with a washable pre-filter
+
+# affiliate URL instructions...
+affiliate_url: https://link.amazon/B0fENsF6f
+
+# manufacturer claims
+manufacturer_claims:
+  - Advertised coverage of up to 2,200 square feet per hour; do not present this as verified coverage at a specific air-change rate.
+  - H13 HEPA filtration with an activated carbon filter.
+  - Designed to help filter airborne dust, pollen, pet dander, smoke, and odors.
+  - Sleep mode is advertised as operating as quietly as 20 dB.
+  - Includes a washable pre-filter to capture larger particles before they reach the main filter.
+  - Includes a fragrance sponge for optional fragrance use.
+
+# hard specs
+specs:
+  - Model number: KJ190H.
+  - Dimensions: approximately 6.1 x 12.2 x 15.75 inches.
+  - Weight: approximately 6.7 pounds.
+  - Filter system: H13 HEPA and activated carbon, with a washable pre-filter.
+  - Control method: touch controls.
+  - Four fan speeds.
+  - Sleep mode.
+  - Auto mode and air-quality display are listed in product information.
+  - Timer function, child lock, and filter replacement reminder.
+  - Filter reminder activates after approximately 2,000 hours of use, according to the available user manual.
+  - Corded electric power.
+  - Available documentation lists conflicting wattage figures; omit wattage until verified against the exact product unit or current official documentation.
+
+# notes from handling, but do not falsely claim personal testing
+hands_on_notes:
+  - This is a compact upright air purifier with a washable pre-filter and a multi-stage filtration setup.
+  - The washable pre-filter can be rinsed or vacuumed, but it must be completely dry before reinstalling.
+  - The main H13 HEPA and activated carbon filter is a replacement component; do not describe the entire filter system as washable.
+  - The filter reminder is based on operating time, not a direct measurement of remaining filter effectiveness.
+  - The advertised 2,200-square-foot figure needs context. No verified CADR or air-change rate was established from the available sources, so avoid claiming it provides a particular level of purification throughout a 2,200-square-foot room.
+  - The fragrance sponge is an optional scent feature, not a substitute for filtration or odor-source removal.
+
+pros:
+  - Washable pre-filter helps capture larger dust and debris before they reach the main filter.
+  - H13 HEPA and activated carbon filtration combination.
+  - Four fan speeds and sleep mode provide operating choices.
+  - Auto mode and an air-quality display are listed features.
+  - Timer, child lock, and filter reminder add convenience.
+  - Compact footprint for placement in a bedroom or living space.
+
+cons:
+  - No verified CADR figure or air-change rate was found to support the advertised 2,200-square-foot coverage claim.
+  - The main HEPA and activated carbon filter still requires maintenance and eventual replacement.
+  - Filter performance and noise can vary with fan speed, room conditions, and filter condition.
+  - Does not add humidity to the room.
+  - The fragrance sponge does not replace proper odor-source control or filtration.
+
+not_for:
+  - Buyers who specifically need an air purifier and humidifier in one device.
+  - Buyers who need verified CADR-based performance for a large open-plan area.
+  - People expecting an air purifier to remove pet hair already settled on floors, furniture, or clothing.
+  - People expecting an air purifier to eliminate mold growth or fix moisture problems.
+  - Buyers who want a maintenance-free purifier with no replacement-filter costs.
+
+# Optional extras
+use_cases:
+  - General bedroom air filtration.
+  - Helping reduce airborne dust and pollen.
+  - Filtering airborne pet dander in homes with pets.
+  - Supporting indoor particle filtration during periods of smoke or poor outdoor air quality.
+  - Apartment and everyday home air-cleaning needs.
+  - Optional fragrance use through the included fragrance sponge.
+
+notes: |
+  SEO keywords:
+  - air purifier
+  - air purifier for dust
+  - air purifier for pets
+  - air purifier for mold
+  - air purifier for bedroom
+  - air purifier for allergies
+  - air purifier for small room
+  - best air purifier
+  - air purifier for large room
+  - air purifier for home
+  - air purifier for apartment
+  - air purifier for pet hair
+  - air purifier for smoke and odors
+  - air purifier and humidifier
+  - allergies and asthma
+
+  Keyword usage guidance:
+  - Use "air purifier" as the main product category phrase.
+  - Use dust, pollen, pet dander, smoke, and odor-related phrases where the product features genuinely support the context.
+  - Explain that an air purifier and humidifier are different devices; this model does not humidify.
+  - For mold-related searches, explain that filtration may capture some airborne particles, but this purifier does not remove mold growth or solve moisture problems.
+  - For pet hair searches, distinguish airborne particles and dander from larger hair that has settled on surfaces.
+  - Do not claim this product treats allergies or asthma.
+  - Do not call it a proven large-room solution based only on the advertised 2,200-square-foot figure. Explain that the available sources do not establish the corresponding CADR or air-change rate.
+  - Do not invent personal testing results, customer feedback, sales figures, keyword search volumes, or product performance measurements.
+
+# angle: A feature-focused buyer guide to a budget-oriented MOOKA air purifier, emphasizing its washable pre-filter, H13 HEPA and activated carbon filtration, bedroom features, and the need to interpret its large-area coverage claim carefully.
+# assets_allow: [product_images, manufacturer_images, product_detail_footage]
