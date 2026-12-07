@@ -16,6 +16,7 @@ from . import tts as V
 from .common import load_config, log
 from .llm import DailyLimitError
 from .overlay import build_overlays
+from .list_visuals import ListShowcase
 from .templates import apply_template, tpl_of
 from .project import POLICY_RULES, apply_disclosure, check_text, load_project, stores_of, strip_allowed_stores, validate_facts
 
@@ -225,6 +226,10 @@ def run_render(args, cfg, project, entries, warns, script):
                          product_labels=project.compare["labels"] if project.compare else None, kind=kind, rank_notes=rank_notes,
                          endcard_line={"list": "Links to every product in the description",
                                        "compare": "Links to each product in the description"}.get(kind, "Link in the description"))
+    if kind == "list" and project.compare:
+        ovs.insert(0, ListShowcase(tl.rows, tl.total, project.compare["products"],
+                                   project.compare["labels"], project.compare.get("rank_labels"),
+                                   project.compare.get("best_for"), cfg))
     silent = out / "_video_only.mp4"
     log(f"Rendering {len(shots)} shots at {W}x{H} ...")
     R.render_video(shots, ovs, tl.total, cfg, silent, out / "ffmpeg.log", max_seconds=args.max_seconds)
