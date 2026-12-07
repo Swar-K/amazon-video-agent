@@ -53,6 +53,9 @@ class ListShowcase:
     def __init__(self, rows, total, products, labels, rank_labels, best_for, cfg):
         self.W = int(cfg["video"]["width"])
         self.H = int(cfg["video"]["height"])
+        # Template "two" uses a black-and-champagne treatment. Other presets keep
+        # the established neon-purple List Showcase until their designs are specified.
+        self.champagne = (cfg.get("_tpl") or {}).get("key") == "two"
         self.products = products
         self.labels = labels
         self.rank_labels = rank_labels or []
@@ -71,6 +74,33 @@ class ListShowcase:
         self.total = float(total)
         self._cache = {}
 
+    def _color(self, champagne_color):
+        """Select the champagne palette only for numbered template two."""
+        if self.champagne:
+            return champagne_color
+        # Original neon-purple palette, retained for templates one, three, four and best.
+        return {
+            (17, 15, 13, 92): (23, 8, 48, 92),
+            (15, 14, 12, 232): (12, 8, 29, 224),
+            (211, 183, 125, 245): (190, 91, 255, 245),
+            (207, 177, 112, 255): (211, 110, 255, 255),
+            (91, 72, 43, 245): (117, 39, 190, 245),
+            (244, 226, 190, 255): (231, 174, 255, 255),
+            (250, 244, 230, 255): (255, 255, 255, 255),
+            (224, 194, 133, 255): (222, 153, 255, 255),
+            (76, 60, 36, 255): (78, 25, 126, 255),
+            (232, 222, 202, 255): (235, 228, 248, 255),
+            (213, 183, 124, 255): (226, 153, 255, 255),
+            (245, 238, 222, 255): (246, 241, 252, 255),
+            (211, 183, 125, 235): (220, 145, 255, 235),
+            (211, 183, 125, 220): (209, 116, 255, 220),
+            (12, 11, 10, 242): (14, 5, 31, 242),
+            (20, 18, 15, 242): (25, 8, 52, 242),
+            (190, 157, 91, 255): (153, 68, 220, 255),
+            (39, 34, 26, 255): (39, 19, 67, 255),
+            (225, 215, 193, 255): (220, 207, 235, 255),
+        }.get(champagne_color, champagne_color)
+
     def _product_panel(self, idx):
         key = ("product", idx)
         if key in self._cache:
@@ -79,36 +109,36 @@ class ListShowcase:
         im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         d = ImageDraw.Draw(im)
         # Subtle full-frame violet wash; keeps the actual product footage visible.
-        d.rectangle((0, 0, W, H), fill=(23, 8, 48, 92))
+        d.rectangle((0, 0, W, H), fill=self._color((17, 15, 13, 92)))
         left, top, right, bottom = int(W*.045), int(H*.12), int(W*.57), int(H*.88)
-        _rounded(d, (left, top, right, bottom), int(H*.035), (12, 8, 29, 224),
-                 (190, 91, 255, 245), max(2, int(H*.004)))
+        _rounded(d, (left, top, right, bottom), int(H*.035), self._color((15, 14, 12, 232)),
+                 self._color((211, 183, 125, 245)), max(2, int(H*.004)))
         # Neon accent rail and rank capsule.
         d.rounded_rectangle((left+int(W*.018), top+int(H*.045), left+int(W*.027), bottom-int(H*.045)),
-                            radius=8, fill=(211, 110, 255, 255))
+                            radius=8, fill=self._color((207, 177, 112, 255)))
         pill = (left+int(W*.055), top+int(H*.055), left+int(W*.29), top+int(H*.145))
-        _rounded(d, pill, int(H*.025), (117, 39, 190, 245), (231, 174, 255, 255), 2)
+        _rounded(d, pill, int(H*.025), self._color((91, 72, 43, 245)), self._color((244, 226, 190, 255)), 2)
         f_pill = _font(int(H*.034), True)
         d.text((pill[0]+int(W*.018), pill[1]+int(H*.018)), f"TOP {len(self.labels)}  •  #{idx+1}",
-               font=f_pill, fill=(255,255,255,255))
+               font=f_pill, fill=self._color((250, 244, 230, 255)))
         f_rank = _font(int(H*.16), True)
         d.text((left+int(W*.055), top+int(H*.17)), f"#{idx+1}", font=f_rank,
-               fill=(222,153,255,255), stroke_width=2, stroke_fill=(78,25,126,255))
+               fill=self._color((224, 194, 133, 255)), stroke_width=2, stroke_fill=self._color((76, 60, 36, 255)))
         label = self.labels[idx] if idx < len(self.labels) else f"Product {idx+1}"
         f_title = _font(int(H*.055), True)
         title_lines = _fit_lines(d, label, f_title, int(W*.43), 2)
         y = top+int(H*.39)
         for line in title_lines:
-            d.text((left+int(W*.055), y), line, font=f_title, fill=(255,255,255,255))
+            d.text((left+int(W*.055), y), line, font=f_title, fill=self._color((250, 244, 230, 255)))
             y += int(H*.065)
         best = self.best_for[idx] if idx < len(self.best_for) else ""
         if best:
             f_sub = _font(int(H*.031), True)
-            d.text((left+int(W*.055), y+int(H*.018)), "BEST FOR", font=f_sub, fill=(219,157,255,255))
+            d.text((left+int(W*.055), y+int(H*.018)), "BEST FOR", font=f_sub, fill=self._color((224, 194, 133, 255)))
             y += int(H*.07)
             f_body = _font(int(H*.031))
             for line in _fit_lines(d, best, f_body, int(W*.43), 2):
-                d.text((left+int(W*.055), y), line, font=f_body, fill=(235,228,248,255))
+                d.text((left+int(W*.055), y), line, font=f_body, fill=self._color((232, 222, 202, 255)))
                 y += int(H*.045)
         facts = self.products[idx].facts if idx < len(self.products) else {}
         pros = [str(x).strip() for x in (facts.get("pros") or []) if str(x).strip()][:3]
@@ -119,17 +149,17 @@ class ListShowcase:
                 if y > bottom-int(H*.07):
                     break
                 d.ellipse((left+int(W*.057), y+int(H*.012), left+int(W*.067), y+int(H*.022)),
-                          fill=(226,153,255,255))
+                          fill=self._color((213, 183, 124, 255)))
                 lines = _fit_lines(d, item, f_bullet, int(W*.40), 1)
                 if lines:
-                    d.text((left+int(W*.08), y), lines[0], font=f_bullet, fill=(246,241,252,255))
+                    d.text((left+int(W*.08), y), lines[0], font=f_bullet, fill=self._color((245, 238, 222, 255)))
                 y += int(H*.055)
         # A framed viewing window on the right intentionally leaves the real product footage exposed.
         rx0, ry0, rx1, ry1 = int(W*.64), int(H*.15), int(W*.955), int(H*.83)
-        _rounded(d, (rx0, ry0, rx1, ry1), int(H*.035), (0,0,0,0), (220,145,255,235), max(3,int(H*.006)))
+        _rounded(d, (rx0, ry0, rx1, ry1), int(H*.035), (0,0,0,0), self._color((211, 183, 125, 235)), max(3,int(H*.006)))
         # Corner glints.
         for x, y0 in ((rx0,ry0),(rx1-int(H*.04),ry0),(rx0,ry1-int(H*.04)),(rx1-int(H*.04),ry1-int(H*.04))):
-            _rounded(d,(x,y0,x+int(H*.04),y0+int(H*.04)),int(H*.012),(209,116,255,220))
+            _rounded(d,(x,y0,x+int(H*.04),y0+int(H*.04)),int(H*.012),self._color((211, 183, 125, 220)))
         self._cache[key] = np.asarray(im)
         return self._cache[key]
 
@@ -138,13 +168,13 @@ class ListShowcase:
         if key in self._cache:
             return self._cache[key]
         W, H = self.W, self.H
-        im = Image.new("RGBA", (W,H), (14,5,31,242))
+        im = Image.new("RGBA", (W,H), self._color((12, 11, 10, 242)))
         d = ImageDraw.Draw(im)
-        d.rectangle((0,0,W,H), fill=(25,8,52,242))
+        d.rectangle((0,0,W,H), fill=self._color((20, 18, 15, 242)))
         d.text((int(W*.07),int(H*.055)), f"THE TOP {len(self.labels)}", font=_font(int(H*.075),True),
-               fill=(255,255,255,255), stroke_width=1, stroke_fill=(153,68,220,255))
+               fill=self._color((250, 244, 230, 255)), stroke_width=1, stroke_fill=self._color((190, 157, 91, 255)))
         d.text((int(W*.072),int(H*.15)), "QUICK COMPARISON", font=_font(int(H*.027),True),
-               fill=(218,159,255,255))
+               fill=self._color((224, 194, 133, 255)))
         n = len(self.labels)
         cols = min(3, n)
         rows = int(math.ceil(n / cols))
@@ -155,21 +185,21 @@ class ListShowcase:
         for i, label in enumerate(self.labels):
             row, col = divmod(i, cols)
             x, y = x0+col*(cw+gap), y0+row*(ch+gap)
-            _rounded(d,(x,y,x+cw,y+ch),int(H*.025),(39,19,67,255),(180,91,237,255),3)
-            d.text((x+int(cw*.06),y+int(ch*.08)),f"#{i+1}",font=_font(int(H*.06),True),fill=(221,150,255,255))
+            _rounded(d,(x,y,x+cw,y+ch),int(H*.025),self._color((39, 34, 26, 255)),self._color((190, 157, 91, 255)),3)
+            d.text((x+int(cw*.06),y+int(ch*.08)),f"#{i+1}",font=_font(int(H*.06),True),fill=self._color((224, 194, 133, 255)))
             title_y = y+int(ch*.36)
             for line in _fit_lines(d,label,_font(int(H*.031),True),int(cw*.86),2):
-                d.text((x+int(cw*.06),title_y),line,font=_font(int(H*.031),True),fill=(255,255,255,255))
+                d.text((x+int(cw*.06),title_y),line,font=_font(int(H*.031),True),fill=self._color((250, 244, 230, 255)))
                 title_y += int(H*.04)
             best = self.best_for[i] if i < len(self.best_for) else ""
             if best:
                 lines = _fit_lines(d,best,_font(int(H*.022)),int(cw*.86),2)
                 by = y+int(ch*.72)
                 for line in lines:
-                    d.text((x+int(cw*.06),by),line,font=_font(int(H*.022)),fill=(220,207,235,255))
+                    d.text((x+int(cw*.06),by),line,font=_font(int(H*.022)),fill=self._color((225, 215, 193, 255)))
                     by += int(H*.03)
         d.text((int(W*.07),int(H*.92)),"PRODUCT LINKS IN THE DESCRIPTION",font=_font(int(H*.026),True),
-               fill=(232,180,255,255))
+               fill=self._color((224, 194, 133, 255)))
         self._cache[key] = np.asarray(im)
         return self._cache[key]
 
