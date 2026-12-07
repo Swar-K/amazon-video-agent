@@ -227,7 +227,7 @@ def run_render(args, cfg, project, entries, warns, script):
                          endcard_line={"list": "Links to every product in the description",
                                        "compare": "Links to each product in the description"}.get(kind, "Link in the description"))
     if kind == "list" and project.compare:
-        ovs.insert(0, ListShowcase(tl.rows, tl.total, project.compare["products"],
+        ovs.append(ListShowcase(tl.rows, tl.total, project.compare["products"],
                                    project.compare["labels"], project.compare.get("rank_labels"),
                                    project.compare.get("best_for"), cfg))
     silent = out / "_video_only.mp4"
