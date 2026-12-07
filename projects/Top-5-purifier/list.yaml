@@ -27,7 +27,7 @@ products:                      # YOUR ranking: #1 is the first line
     best_for: "large room"       # optional: who it suits
   - id: B0CXJ97TV1
     best_for: "indoor air quality"                         # a plain product folder name also works
-    - id: B0DY4S3HP2
+  - id: B0DY4S3HP2
     best_for: "small apartments"
 order: countdown               # countdown = show #N first and #1 last (usual)  |  ascending = #1 first
 criteria: "I ranked these by how comfortable they were to use on a hot day and how easy they were to use, based on my own notes."
